@@ -33,14 +33,14 @@ jobs:
         run: uvx --from zizmor==1.33.1 zizmor .github/workflows examples
 
   python-fixture:
-    uses: AI-Systems-Guild/github-actions/.github/workflows/python-ci.yaml@e1cea90a8de3660ffb0295f4d424a82f465b6d4b
+    uses: ./.github/workflows/python-ci.yaml # zizmor: ignore[self-repository]
     with:
       working-directory: examples/python-service
       python-version: "3.12"
       uv-version: latest-known
 
   evaluation-fixture:
-    uses: AI-Systems-Guild/github-actions/.github/workflows/ai-evaluation.yaml@e1cea90a8de3660ffb0295f4d424a82f465b6d4b
+    uses: ./.github/workflows/ai-evaluation.yaml # zizmor: ignore[self-repository]
     with:
       working-directory: examples/python-service
       evaluation-script: scripts/evaluate.py
@@ -48,7 +48,7 @@ jobs:
       uv-version: latest-known
 
   container-fixture:
-    uses: AI-Systems-Guild/github-actions/.github/workflows/docker-build.yaml@e1cea90a8de3660ffb0295f4d424a82f465b6d4b
+    uses: ./.github/workflows/docker-build.yaml # zizmor: ignore[self-repository]
     with:
       context: examples/python-service
       dockerfile: examples/python-service/Dockerfile
