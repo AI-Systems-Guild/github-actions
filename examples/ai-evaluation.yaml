@@ -1,0 +1,20 @@
+# This fixture exercises the workflow contract; replace it with a model-backed
+# evaluation script and reviewed dataset in an application repository.
+name: AI evaluation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  evaluation:
+    uses: AI-Systems-Guild/github-actions/.github/workflows/ai-evaluation.yaml@feature/reusable-ci-foundations
+    with:
+      working-directory: examples/python-service
+      evaluation-script: scripts/evaluate.py
+      python-version: "3.12"
+      uv-version: latest-known

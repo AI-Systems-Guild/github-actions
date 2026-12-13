@@ -1,0 +1,57 @@
+name: Validate shared workflows
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  workflow-static-checks:
+    name: Workflow syntax and security
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Go for actionlint
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.4"
+      - name: Set up uv for zizmor
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: latest-known
+      - name: Check workflow syntax
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 .github/workflows/*.yaml examples/*.yaml
+      - name: Check workflow security
+        run: uvx --from zizmor==1.33.1 zizmor .github/workflows examples
+
+  python-fixture:
+    uses: AI-Systems-Guild/github-actions/.github/workflows/python-ci.yaml@feature/reusable-ci-foundations
+    with:
+      working-directory: examples/python-service
+      python-version: "3.12"
+      uv-version: latest-known
+
+  evaluation-fixture:
+    uses: AI-Systems-Guild/github-actions/.github/workflows/ai-evaluation.yaml@feature/reusable-ci-foundations
+    with:
+      working-directory: examples/python-service
+      evaluation-script: scripts/evaluate.py
+      python-version: "3.12"
+      uv-version: latest-known
+
+  container-fixture:
+    uses: AI-Systems-Guild/github-actions/.github/workflows/docker-build.yaml@feature/reusable-ci-foundations
+    with:
+      context: examples/python-service
+      dockerfile: examples/python-service/Dockerfile
+      image-name: guild-python-service
+      image-tag: ${{ github.sha }}
+      publish: false

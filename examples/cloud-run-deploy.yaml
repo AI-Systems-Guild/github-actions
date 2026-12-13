@@ -1,0 +1,24 @@
+# Requires a protected gcp-dev environment, bootstrapped WIF, service accounts,
+# and a scanned Artifact Registry digest. It is intentionally not called by CI.
+name: Cloud Run deployment example
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    uses: AI-Systems-Guild/github-actions/.github/workflows/deploy-cloud-run.yaml@feature/reusable-ci-foundations
+    with:
+      environment-name: gcp-dev
+      project-id: ${{ vars.GCP_PROJECT_ID }}
+      region: ${{ vars.GCP_REGION }}
+      service: guild-python-service
+      image: ${{ vars.ARTIFACT_IMAGE_DIGEST }}
+      runtime-service-account: ${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}
+      workload-identity-provider: ${{ vars.GCP_WIF_PROVIDER }}
+      deployer-service-account: ${{ vars.GCP_DEPLOYER_SERVICE_ACCOUNT }}
+      smoke-test-path: /healthz

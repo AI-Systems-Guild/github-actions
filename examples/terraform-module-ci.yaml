@@ -1,0 +1,20 @@
+# Example consumer for AI-Systems-Guild/terraform-modules. Before production
+# use, replace the feature branch with a reviewed immutable release tag or SHA.
+name: Terraform module CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  module:
+    uses: AI-Systems-Guild/github-actions/.github/workflows/terraform-ci.yaml@feature/reusable-ci-foundations
+    with:
+      terraform-directory: examples/project-services
+      test-directory: modules/project-services
+      run-terraform-test: true
+      terraform-version: "1.17.0"

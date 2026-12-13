@@ -1,0 +1,61 @@
+name: Reusable Python CI
+
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: Directory containing pyproject.toml and uv.lock
+        required: false
+        type: string
+        default: .
+      python-version:
+        description: Python version required by the consumer
+        required: false
+        type: string
+        default: "3.12"
+      uv-version:
+        description: uv version; latest-known is checksum-pinned by setup-uv
+        required: false
+        type: string
+        default: latest-known
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Lint and test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ inputs.python-version }}
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ inputs.uv-version }}
+          enable-cache: true
+          cache-dependency-glob: "**/uv.lock"
+
+      - name: Install locked dependencies
+        run: uv sync --locked --all-groups --all-extras
+
+      - name: Check formatting and lint
+        run: |
+          uv run --locked ruff check .
+          uv run --locked ruff format --check .
+
+      - name: Run tests
+        run: uv run --locked pytest

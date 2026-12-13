@@ -1,0 +1,19 @@
+# Example consumer. Before production use, replace the feature branch with a
+# reviewed immutable release tag or full commit SHA from this repository.
+name: Python CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    uses: AI-Systems-Guild/github-actions/.github/workflows/python-ci.yaml@feature/reusable-ci-foundations
+    with:
+      working-directory: examples/python-service
+      python-version: "3.12"
+      uv-version: latest-known
