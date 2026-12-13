@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   deploy:
-    uses: AI-Systems-Guild/github-actions/.github/workflows/deploy-cloud-run.yaml@feature/reusable-ci-foundations
+    uses: AI-Systems-Guild/github-actions/.github/workflows/deploy-cloud-run.yaml@e1cea90a8de3660ffb0295f4d424a82f465b6d4b
     with:
       environment-name: gcp-dev
       project-id: ${{ vars.GCP_PROJECT_ID }}

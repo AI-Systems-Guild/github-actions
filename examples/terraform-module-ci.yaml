@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   module:
-    uses: AI-Systems-Guild/github-actions/.github/workflows/terraform-ci.yaml@feature/reusable-ci-foundations
+    uses: AI-Systems-Guild/github-actions/.github/workflows/terraform-ci.yaml@e1cea90a8de3660ffb0295f4d424a82f465b6d4b
     with:
       terraform-directory: examples/project-services
       test-directory: modules/project-services

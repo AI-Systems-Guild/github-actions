@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   evaluation:
-    uses: AI-Systems-Guild/github-actions/.github/workflows/ai-evaluation.yaml@feature/reusable-ci-foundations
+    uses: AI-Systems-Guild/github-actions/.github/workflows/ai-evaluation.yaml@e1cea90a8de3660ffb0295f4d424a82f465b6d4b
     with:
       working-directory: examples/python-service
       evaluation-script: scripts/evaluate.py
