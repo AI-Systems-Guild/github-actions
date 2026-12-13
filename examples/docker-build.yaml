@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build-scan:
-    uses: AI-Systems-Guild/github-actions/.github/workflows/docker-build.yaml@e1cea90a8de3660ffb0295f4d424a82f465b6d4b
+    uses: AI-Systems-Guild/github-actions/.github/workflows/docker-build.yaml@72ab4d47f7174a1b5b267514ab9a3701de855110
     with:
       context: examples/python-service
       dockerfile: examples/python-service/Dockerfile

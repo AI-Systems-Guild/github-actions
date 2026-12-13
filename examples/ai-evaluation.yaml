@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   evaluation:
-    uses: AI-Systems-Guild/github-actions/.github/workflows/ai-evaluation.yaml@e1cea90a8de3660ffb0295f4d424a82f465b6d4b
+    uses: AI-Systems-Guild/github-actions/.github/workflows/ai-evaluation.yaml@72ab4d47f7174a1b5b267514ab9a3701de855110
     with:
       working-directory: examples/python-service
       evaluation-script: scripts/evaluate.py
