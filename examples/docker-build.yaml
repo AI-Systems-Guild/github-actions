@@ -1,0 +1,21 @@
+# This example builds and scans the checked-in non-root HTTP fixture. It does
+# not publish or access GCP.
+name: Container build and scan
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-scan:
+    uses: AI-Systems-Guild/github-actions/.github/workflows/docker-build.yaml@72ab4d47f7174a1b5b267514ab9a3701de855110
+    with:
+      context: examples/python-service
+      dockerfile: examples/python-service/Dockerfile
+      image-name: guild-python-service
+      image-tag: ${{ github.sha }}
+      publish: false
