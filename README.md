@@ -129,3 +129,7 @@ uv run --directory examples/python-service pytest
 ```
 
 Workflow syntax/security checks and local fixture results are recorded in the PR. Workflow release tags and release automation are not part of this initial slice.
+
+## AI platform Terraform deployments
+
+The [platform workflow](docs/TERRAFORM-PLATFORM.md) uses a saved GCS-backed Terraform plan and an independently reviewed apply job with Google Cloud WIF.
