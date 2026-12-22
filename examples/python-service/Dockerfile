@@ -7,7 +7,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 COPY service.py ./service.py
 
-RUN addgroup -S -g 10001 app \
+# Patch Alpine packages that ship in the pinned Python base image.
+RUN apk upgrade --no-cache \
+    && addgroup -S -g 10001 app \
     && adduser -S -D -H -u 10001 -G app app
 
 USER 10001:10001
